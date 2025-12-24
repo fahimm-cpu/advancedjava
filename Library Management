@@ -1,0 +1,106 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+// Book class
+class Book {
+    private String title;
+    private String author;
+    private int year;
+
+    public Book(String title, String author, int year) {
+        this.title = title;
+        this.author = author;
+        this.year = year;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void displayBook() {
+        System.out.println("Title: " + title + ", Author: " + author + ", Year: " + year);
+    }
+}
+
+// Library class
+class Library {
+    private ArrayList<Book> books = new ArrayList<>();
+
+    public void addBook(Book book) {
+        books.add(book);
+        System.out.println("✅ Book added successfully!");
+    }
+
+    public void showBooks() {
+        if (books.isEmpty()) {
+            System.out.println("No books in the library.");
+        } else {
+            System.out.println("\n📖 Library Collection:");
+            for (Book book : books) {
+                book.displayBook();
+            }
+        }
+    }
+
+    public void searchBook(String title) {
+        boolean found = false;
+        for (Book book : books) {
+            if (book.getTitle().equalsIgnoreCase(title)) {
+                System.out.println("🔍 Book found:");
+                book.displayBook();
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            System.out.println("❌ Book not found.");
+        }
+    }
+}
+
+// Main class
+public class LibraryManagement {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Library library = new Library();
+
+        while (true) {
+            System.out.println("\n--- Library Menu ---");
+            System.out.println("1. Add Book");
+            System.out.println("2. Show Books");
+            System.out.println("3. Search Book");
+            System.out.println("4. Exit");
+            System.out.print("Choose an option: ");
+
+            int choice = sc.nextInt();
+            sc.nextLine(); // consume newline
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter title: ");
+                    String title = sc.nextLine();
+                    System.out.print("Enter author: ");
+                    String author = sc.nextLine();
+                    System.out.print("Enter year: ");
+                    int year = sc.nextInt();
+                    sc.nextLine();
+                    library.addBook(new Book(title, author, year));
+                    break;
+                case 2:
+                    library.showBooks();
+                    break;
+                case 3:
+                    System.out.print("Enter title to search: ");
+                    String searchTitle = sc.nextLine();
+                    library.searchBook(searchTitle);
+                    break;
+                case 4:
+                    System.out.println("👋 Exiting... Goodbye!");
+                    sc.close();
+                    return;
+                default:
+                    System.out.println("Invalid choice. Try again.");
+            }
+        }
+    }
+}
